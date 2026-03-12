@@ -47,29 +47,65 @@ void main() {
 
 /* Add other Implementation File Code Here */
 void print_statistics(unsigned char *array, int length) {
-
+  printf("Minimum: %d\n", find_minimum(array, length));
+  printf("Maximum: %d\n", find_maximum(array, length));
+  printf("Mean: %d\n", find_mean(array, length));
+  printf("Median: %d\n", find_median(array, length));
 }
 
 void print_array(unsigned char *array, int length) {
-
+  printf("Array: ");
+  for (int i = 0; i < length; i++) {
+    printf("%d ", array[i]);
+  }
+  printf("\n");
 }
 
 int find_median(unsigned char *array, int length) {
-  return 0;
+  sort_array(array, length);
+  if (length % 2 == 0) {
+    return (array[length / 2 - 1] + array[length / 2]) / 2;
+  } else {
+    return array[length / 2];
+  }
 }
 
 int find_mean(unsigned char *array, int length) {
-  return 0;
+  int sum = 0;
+  for (int i = 0; i < length; i++) {
+    sum += array[i];
+  }
+  return sum / length;
 }
 
 int find_maximum(unsigned char *array, int length) {
-  return 0;
+  int max = array[0];
+  for (int i = 1; i < length; i++) {
+    if (array[i] > max) {
+      max = array[i];
+    }
+  }
+  return max;
 }
 
 int find_minimum(unsigned char *array, int length) {
-  return 0;
+  int min = array[0];
+  for (int i = 1; i < length; i++) {
+    if (array[i] < min) {
+      min = array[i];
+    }
+  }
+  return min;
 }
 
 void sort_array(unsigned char *array, int length) {
-
+  for (int i = 0; i < length - 1; i++) {
+    for (int j = 0; j < length - i - 1; j++) {
+      if (array[j] < array[j + 1]) {
+        unsigned char temp = array[j];
+        array[j] = array[j + 1];
+        array[j + 1] = temp;
+      }
+    }
+  }
 }
